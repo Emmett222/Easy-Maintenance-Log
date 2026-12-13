@@ -7,9 +7,9 @@ import formatDateString from "../util/stringUtil";
  * @param services The services array to sort.
  * @returns An array of services sorted by which is soonest based on mileage.
  */
-export function sortMileage(services: Service[]): Service[] {
+export function sortMileage(services: Service[], userSettingsMiles: number = 0): Service[] {
   return services
-    .filter((curr) => curr.mileage_dependant)
+    .filter((curr) => (curr.mileage_dependant) && ((curr.mileage + curr.next_mileage) > (curr.car_current_mileage - userSettingsMiles)))
     .sort(
       (a, b) =>
         a.mileage +

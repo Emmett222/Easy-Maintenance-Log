@@ -13,6 +13,7 @@ import type { Service } from "../services/services";
 import formatDateString from "../util/stringUtil";
 import { fetchAllServices } from "./DashboardFetcher";
 import { sortMileage, sortTime } from "./DashboardSorter";
+import { getUserSettings } from "../services/userSettings";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -22,21 +23,34 @@ function Dashboard() {
   const [allMileageServices, setAllMileageServices] = useState<Service[]>([]);
   const [allTimeServices, setAllTimeServices] = useState<Service[]>([]);
 
+  const [userSettings, setUserSettings] = useState<Record<string, number>>({});
+
   useEffect(() => {
+    fillUserSettings();
     fillData();
   }, []); // Empty array so it runs once on first render.
 
-  async function fillData() {
+  function fillData() {
     try {
-      const result = await getCars();
-      setCars(result);
-
-      const allServices = await fetchAllServices(result);
-      setAllMileageServices(sortMileage(allServices));
-      setAllTimeServices(sortTime(allServices));
+      getCars().then((result) => {
+        setCars(result);
+        fetchAllServices(result).then((fetchedServices) => {
+          setAllMileageServices(sortMileage(fetchedServices, userSettings.miles));
+          setAllTimeServices(sortTime(fetchedServices));
+        });
+      });
     } catch (error) {
       console.error("Failed to load dashboard data:", error);
     }
+  }
+
+  function fillUserSettings() {
+    getUserSettings().then((result) => {
+      setUserSettings({
+        miles: result.upcoming_miles_hide,
+        time: result.upcoming_time_hide,
+      });
+    });
   }
 
   function mileageUpdate(carID: number) {
