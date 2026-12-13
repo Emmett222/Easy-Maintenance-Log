@@ -276,4 +276,8 @@ th {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
     }
+
+    #descriptionPrint {
+        display: block !important;
+    }
 }

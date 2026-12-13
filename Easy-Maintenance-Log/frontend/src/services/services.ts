@@ -8,6 +8,7 @@ export interface Service {
     car_current_mileage: number;
     car_color: string;
     title: string;
+    description: string;
     mileage: number;
     date: Date;
     cost: number;

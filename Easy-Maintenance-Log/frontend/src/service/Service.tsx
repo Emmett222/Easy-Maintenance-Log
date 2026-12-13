@@ -17,6 +17,7 @@ import BrightButton from "../components/styling/BrightButton";
 import formatDateString from "../util/stringUtil";
 import MeterScreen from "../components/styling/MeterScreen";
 import THArrow from "../components/styling/THArrow";
+import DescriptiveTD from "../components/styling/DescriptiveTD";
 
 function Service() {
   const [services, setServices] = useState<ServiceItem[]>([]);
@@ -290,7 +291,7 @@ function Service() {
                 <tbody>
                   {sortedServices?.map((service) => (
                     <tr key={service.id}>
-                      <td>{service.title}</td>
+                      <DescriptiveTD title={service.title} description={service.description} />
                       <td>{formatDateString(service.date)}</td>
                       <td>{service.mileage}</td>
                       <td>${service.cost.toFixed(2)}</td>
