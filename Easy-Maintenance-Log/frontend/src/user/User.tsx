@@ -15,20 +15,35 @@ import {
 } from "../services/cars";
 import BrightInput from "../components/styling/BrightInput";
 import BrightButton from "../components/styling/BrightButton";
+import { changeUpcomingMiles, changeUpcomingTime, getUserSettings } from "../services/userSettings";
 
-function user() {
+function User() {
   const navigate = useNavigate();
   const [cars, setCars] = useState<Car[]>([]);
   const [newName, setNewName] = useState<Record<number, string>>({});
   const [newColor, setNewColor] = useState<Record<number, string>>({});
 
+  const [userSettings, setUserSettings] = useState<Record<string, number>>({});
+  const [milesHide, setMilesHide] = useState(0);
+  const [timeHide, setTimeHide] = useState(0);
+
   useEffect(() => {
     fillCars();
+    fillUserSettings();
   }, []); // Empty array so it runs once on first render.
 
   function fillCars() {
     getCars().then((result) => {
       setCars(result);
+    });
+  }
+
+  function fillUserSettings() {
+    getUserSettings().then((result) => {
+      setUserSettings({
+        miles: result.upcoming_miles_hide,
+        time: result.upcoming_time_hide,
+      });
     });
   }
 
@@ -50,6 +65,24 @@ function user() {
     });
   }
 
+  function milesUpdate() {
+    changeUpcomingMiles(milesHide).then((result) => {
+      setUserSettings({
+        miles: result.upcoming_miles_hide,
+        time: result.upcoming_time_hide,
+      });
+    });
+  }
+
+  function timeUpdate() {
+    changeUpcomingTime(timeHide).then((result) => {
+      setUserSettings({
+        miles: result.upcoming_miles_hide,
+        time: result.upcoming_time_hide,
+      });
+    });
+  }
+
   function handleLogOut() {
     // Needed so it doesn't fire on page load.
     logout(navigate);
@@ -58,7 +91,7 @@ function user() {
   return (
     <section>
       <title>User Settings - Easy Maintenance Log</title>
-      <LoggedInNav showPrint={false}/>
+      <LoggedInNav showPrint={false} />
       <section id="userAll" className="pageTransition">
         <section id="userLeft">
           <BrightHeader headerNumber={2}>User Settings</BrightHeader>
@@ -77,15 +110,53 @@ function user() {
               </section>
               <hr />
               <section className="userHorizontal">
-                <BrightHeader headerNumber={3}>Log Out</BrightHeader>
-                <BrightButton
-                  onClick={handleLogOut}
-                  borderRadius={"10px"}
-                  width={""}
-                  height={""}
-                >
-                  Logout
-                </BrightButton>
+                <BrightHeader headerNumber={3}>
+                  Miles until upcoming reminder hides
+                </BrightHeader>
+                <section className="smallForm">
+                  <p>{userSettings.miles} miles</p>
+                  <BrightInput
+                    type="number"
+                    id="timeChange"
+                    onChange={(e: { target: { value: number } }) =>
+                      setMilesHide(e.target.value)
+                    }
+                    required={false}
+                  />
+                  <BrightButton
+                    onClick={() => milesUpdate()}
+                    borderRadius={"10px"}
+                    width={""}
+                    height={""}
+                  >
+                    Submit
+                  </BrightButton>
+                </section>
+              </section>
+              <hr />
+              <section className="userHorizontal">
+                <BrightHeader headerNumber={3}>
+                  Time until upcoming reminder hides
+                </BrightHeader>
+                <section className="smallForm">
+                  <p>{userSettings.time} weeks</p>
+                  <BrightInput
+                    type="number"
+                    id="timeChange"
+                    onChange={(e: { target: { value: number } }) =>
+                      setTimeHide(e.target.value)
+                    }
+                    required={false}
+                  />
+                  <BrightButton
+                    onClick={() => timeUpdate()}
+                    borderRadius={"10px"}
+                    width={""}
+                    height={""}
+                  >
+                    Submit
+                  </BrightButton>
+                </section>
               </section>
               <hr />
             </MeterScreen>
@@ -101,7 +172,7 @@ function user() {
                     <BrightHeader color={car.color} headerNumber={4}>
                       {car.name}
                     </BrightHeader>
-                    <section id="smallForm">
+                    <section className="smallForm">
                       <p>Change name:</p>
                       <BrightInput
                         type="text"
@@ -124,7 +195,7 @@ function user() {
                         Submit
                       </BrightButton>
                     </section>
-                    <section id="smallForm">
+                    <section className="smallForm">
                       <p>Change color:</p>
                       <BrightInput
                         type={"color"}
@@ -148,7 +219,7 @@ function user() {
                         Submit
                       </BrightButton>
                     </section>
-                    <section id="smallForm">
+                    <section className="smallForm">
                       <p>Delete car:</p>
                       <BrightButton
                         color={car.color}
@@ -172,4 +243,4 @@ function user() {
   );
 }
 
-export default user;
+export default User;

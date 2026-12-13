@@ -24,3 +24,8 @@ class Service(models.Model):
 
     is_maintenance = models.BooleanField(default=False)
     is_repair = models.BooleanField(default=False) 
+
+class UserSettings(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    upcoming_miles_hide = models.IntegerField(default=1000)
+    upcoming_time_hide = models.IntegerField(default=2) # In weeks

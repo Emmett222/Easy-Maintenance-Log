@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Car, Service
+from .models import Car, Service, UserSettings
 from django.contrib.auth.models import User
 from rest_framework import serializers
 
@@ -37,3 +37,8 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
             password=validated_data['password']
         )
         return user
+
+class UserSettingsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserSettings
+        fields = '__all__'

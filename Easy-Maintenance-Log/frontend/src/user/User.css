@@ -19,7 +19,7 @@
 }
 
 #userBorderGeneral {
-    width: max(320px, 34vw);
+    width: max(340px, 36vw);
     height: 60vh;
     box-sizing: border-box;
 }
@@ -31,12 +31,13 @@
 }
 
 .userHorizontal {
-    display: flex;
-    flex-direction: row;
+    padding: 0.75rem 1rem;
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
-    padding: 0.75rem 1.25rem;
-    gap: 1rem;
+    justify-items: center;
+    text-align: center;
+    gap: 0.75rem;
     box-sizing: border-box;
 }
 
@@ -49,7 +50,7 @@
     box-sizing: border-box;
 }
 
-#smallForm {
+.smallForm {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -58,17 +59,19 @@
     text-align: center;
 }
 
-#smallForm p {
+.smallForm p {
     margin: 0 0 0.4rem 0;
 }
 
+#milesChange,
+#timeChange,
 #nameChange,
 #colorChange {
     width: min(90%, 160px) !important;
     margin-bottom: 6px;
 }
 
-/* Stack meters and reflow car settings grid on mobile or tall/narrow windows */
+/* Stack meters and reflow settings grids on mobile or tall/narrow windows */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
     #userAll {
         flex-direction: column;
@@ -88,6 +91,13 @@
         width: 92vw;
         height: auto;
         max-height: 65vh;
+    }
+
+    .userHorizontal {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 0.6rem;
     }
 
     #individualCarSettings {

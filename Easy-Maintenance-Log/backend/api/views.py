@@ -1,3 +1,4 @@
+from django.db import IntegrityError
 from django.shortcuts import render
 from django.contrib.auth import logout
 from django.contrib.auth.models import User
@@ -8,8 +9,8 @@ from rest_framework.response import Response
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework.views import APIView, PermissionDenied
-from .models import Car, Service
-from .serializers import CarSerializer, ServiceSerializer, UserSerializer, UserRegistrationSerializer
+from .models import Car, Service, UserSettings
+from .serializers import CarSerializer, ServiceSerializer, UserSerializer, UserRegistrationSerializer, UserSettingsSerializer
 
 class CarViewSet(viewsets.ModelViewSet):
     serializer_class = CarSerializer
@@ -87,3 +88,14 @@ class LogoutView(APIView):
             return Response({"message": "Successfully logged out"}, status=200)
         except TokenError as e:
             return Response({"detail": str(e)}, status=400)
+
+class UserSettingsView(generics.RetrieveUpdateAPIView):
+    serializer_class = UserSettingsSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self):
+        try:
+            settings, _ = UserSettings.objects.get_or_create(user=self.request.user)
+            return settings
+        except IntegrityError: # In case two requests happen at the same time.
+            return UserSettings.objects.get(user=self.request.user)
