@@ -227,19 +227,39 @@ th {
         display: none !important;
     }
 
-    html, body {
-        background: white !important;
+    *,
+    *::before,
+    *::after {
+        background: transparent !important;
+        background-color: transparent !important;
         box-shadow: none !important;
-        color: black !important;
-        height: auto !important;
+        text-shadow: none !important;
     }
 
-    #serviceAll, #left, #recordBorder, #record {
+    html, body {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    #left,
+    #left * {
+        border-radius: 0 !important;
+        color: #000000 !important;
+    }
+
+    #serviceAll,
+    #left,
+    #outer,
+    #outer > section,
+    #recordBorder,
+    #record {
         display: block !important;
         border: none !important;
-        box-shadow: none !important;
-        background: transparent !important;
         width: 100% !important;
+        max-width: 100% !important;
         height: auto !important;
         overflow: visible !important;
         padding: 0 !important;
@@ -247,34 +267,49 @@ th {
     }
 
     #recordTable {
+        display: table !important;
+        table-layout: auto !important;
         border-collapse: separate !important;
         border-spacing: 0 !important;
+        border: none !important;
         width: 100% !important;
         min-width: 0 !important;
-        border-left: 1px solid #000000 !important;
+        margin-top: 0.75rem !important;
     }
 
     thead {
-        display: table-header-group;
+        display: table-header-group !important;
     }
 
     tr {
         break-inside: avoid;
     }
 
-    #recordTable th {
-        border-top: 1px solid #000000 !important;
-    }
-
     #recordTable th,
     #recordTable td {
+        border-top: none !important;
+        border-left: none !important;
         border-right: 1px solid #000000 !important;
         border-bottom: 1px solid #000000 !important;
+        padding: 6px 8px !important;
         color: #000000 !important;
         overflow: visible !important;
         height: auto !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+    }
+
+    #recordTable th {
+        border-top: 1px solid #000000 !important;
+    }
+
+    #recordTable th:first-child,
+    #recordTable td:first-child {
+        border-left: 1px solid #000000 !important;
+    }
+
+    #totalsText {
+        margin-top: 0.75rem !important;
     }
 
     #descriptionPrint {
