@@ -64,7 +64,19 @@ function user() {
           <BrightHeader headerNumber={2}>User Settings</BrightHeader>
           <MeterBorder id="userBorderGeneral" radius={320}>
             <MeterScreen>
-              <section id="userHorizontal">
+              <section className="userHorizontal">
+                <BrightHeader headerNumber={3}>Log Out</BrightHeader>
+                <BrightButton
+                  onClick={handleLogOut}
+                  borderRadius={"10px"}
+                  width={""}
+                  height={""}
+                >
+                  Logout
+                </BrightButton>
+              </section>
+              <hr />
+              <section className="userHorizontal">
                 <BrightHeader headerNumber={3}>Log Out</BrightHeader>
                 <BrightButton
                   onClick={handleLogOut}

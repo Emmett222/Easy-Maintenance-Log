@@ -8,16 +8,54 @@ const api = axios.create({
   },
 });
 
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('access_token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 // Runs before every request sent to Django.
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('access_token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const originalRequest = error.config; // This contains the request data that just failed
+
+    if (
+      // If the token is expired
+      error.response?.status === 401 &&
+      !originalRequest._retry && // Prevents loops
+      !originalRequest.url?.includes('/api/token/')
+    ) {
+      originalRequest._retry = true;
+      const refreshToken = localStorage.getItem('refresh_token');
+
+      if (refreshToken) {
+        try {
+          // Base axios because it does not have interceptors attached
+          const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+          const res = await axios.post(`${baseURL}/api/token/refresh/`, {
+            refresh: refreshToken,
+          });
+
+          const newAccessToken = res.data.access;
+          localStorage.setItem('access_token', newAccessToken);
+
+          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+          return api(originalRequest);
+        } catch (refreshError) {
+          // Log out if expired
+          localStorage.removeItem('access_token');
+          localStorage.removeItem('refresh_token');
+          if (window.location.pathname !== '/') {
+            window.location.href = '/';
+          }
+          return Promise.reject(refreshError);
+        }
+      }
     }
-    return config;
-  },
-  (error) => {
+
     return Promise.reject(error);
   }
 );

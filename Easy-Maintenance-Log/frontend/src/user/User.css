@@ -30,7 +30,7 @@
     box-sizing: border-box;
 }
 
-#userHorizontal {
+.userHorizontal {
     display: flex;
     flex-direction: row;
     align-items: center;
