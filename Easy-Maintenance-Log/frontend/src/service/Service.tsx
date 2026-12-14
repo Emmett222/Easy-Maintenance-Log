@@ -459,7 +459,7 @@ function Service() {
                   </section>
                   {formData.isTime && (
                     <section>
-                      <h3>Time till repeat:</h3>
+                      <h3>Months till repeat:</h3>
                       <p id="timeP">
                         This will be used for time based maintenance reminders.
                       </p>
