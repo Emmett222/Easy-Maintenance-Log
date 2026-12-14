@@ -1,8 +1,7 @@
 import "./AddCar.css";
 import LoggedInNav from "../components/LoggedInNav";
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState, type SetStateAction } from "react";
-import { getUser } from "../services/api";
+import { useState, type SetStateAction } from "react";
 import { createCar } from "../services/cars";
 import BrightHeader from "../components/styling/BrightHeader";
 import MeterBorder from "../components/styling/MeterBorder";
@@ -11,17 +10,10 @@ import BrightButton from "../components/styling/BrightButton";
 
 function AddCar() {
   const navigate = useNavigate();
-  const [userID, setUserID] = useState("");
   const [name, setName] = useState("");
   const [mileage, setMileage] = useState("");
   const [color, setColor] = useState("");
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    getUser().then((result) => {
-      setUserID(result.id);
-    });
-  }, []); // Empty array so it runs once on first render.
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,7 +22,6 @@ function AddCar() {
         name: name,
         mileage: parseInt(mileage, 10),
         color: color,
-        owner: userID,
       });
 
       navigate("/dashboard");

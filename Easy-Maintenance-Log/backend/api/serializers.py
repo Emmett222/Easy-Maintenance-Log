@@ -7,6 +7,7 @@ class CarSerializer(serializers.ModelSerializer):
     class Meta:
         model = Car
         fields = '__all__'
+        read_only_fields = ('owner',)
 
 class ServiceSerializer(serializers.ModelSerializer):
     car_name = serializers.ReadOnlyField(source='car.name')
